@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Portal - Mat's Lending</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .portal-container {
+            background: white;
+            border-radius: 24px;
+            padding: 48px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .portal-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .portal-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1E293B;
+            margin-bottom: 8px;
+        }
+
+        .portal-header p {
+            font-size: 16px;
+            color: #64748B;
+        }
+
+        .welcome-message {
+            background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 32px;
+            border-left: 4px solid #3B82F6;
+        }
+
+        .welcome-message h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1E40AF;
+            margin-bottom: 8px;
+        }
+
+        .welcome-message p {
+            font-size: 14px;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        .status-card {
+            background: #F8FAFC;
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            border: 2px solid #E2E8F0;
+        }
+
+        .status-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .status-badge {
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .progress-section {
+            margin: 20px 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: #E2E8F0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10B981, #059669);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .document-section {
+            margin-top: 32px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1E293B;
+            margin-bottom: 16px;
+        }
+
+        .document-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .document-item {
+            background: white;
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .document-item:hover {
+            border-color: #3B82F6;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+        }
+
+        .document-item.complete {
+            background: #F0FDF4;
+            border-color: #10B981;
+        }
+
+        .document-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .document-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .document-icon.pending {
+            background: #FEF3C7;
+        }
+
+        .document-icon.complete {
+            background: #D1FAE5;
+        }
+
+        .document-details h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1E293B;
+            margin-bottom: 4px;
+        }
+
+        .document-details p {
+            font-size: 12px;
+            color: #64748B;
+        }
+
+        .upload-btn {
+            background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .upload-btn.complete {
+            background: #10B981;
+        }
+
+        .message-section {
+            margin-top: 32px;
+        }
+
+        .message-box {
+            background: white;
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .message-box textarea {
+            width: 100%;
+            border: none;
+            resize: vertical;
+            min-height: 120px;
+            font-family: 'Inter';
+            font-size: 14px;
+            color: #1E293B;
+        }
+
+        .message-box textarea:focus {
+            outline: none;
+        }
+
+        .send-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .contact-info {
+            background: #F8FAFC;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 32px;
+            text-align: center;
+        }
+
+        .contact-info h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1E293B;
+            margin-bottom: 12px;
+        }
+
+        .contact-info p {
+            font-size: 14px;
+            color: #64748B;
+            margin: 4px 0;
+        }
+
+        .contact-info a {
+            color: #3B82F6;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="portal-container">
+        <div class="portal-header">
+            <h1>💼 Your Loan Portal</h1>
+            <p>Welcome back, John Smith</p>
+        </div>
+
+        <div class="welcome-message">
+            <h2>Application Status: Pre-Approval Stage</h2>
+            <p>Great news! Your pre-approval is almost complete. Just a few more documents needed to finalize everything. Upload them below or reach out if you have any questions.</p>
+        </div>
+
+        <div class="status-card">
+            <div class="status-header">
+                <h3 style="font-size: 18px; font-weight: 700; color: #1E293B;">Loan Progress</h3>
+                <span class="status-badge">✅ Pre-Approved</span>
+            </div>
+            <div class="progress-section">
+                <div class="progress-label">
+                    <span>Overall Completion</span>
+                    <span><strong>75%</strong> (6 of 8 documents)</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 75%"></div>
+                </div>
+            </div>
+            <p style="font-size: 13px; color: #64748B; margin-top: 12px;">Estimated closing: <strong>March 15, 2025</strong></p>
+        </div>
+
+        <div class="document-section">
+            <h2 class="section-title">📄 Required Documents</h2>
+            <div class="document-list">
+                <div class="document-item complete">
+                    <div class="document-info">
+                        <div class="document-icon complete">✓</div>
+                        <div class="document-details">
+                            <h3>Driver's License</h3>
+                            <p>Uploaded 3 days ago</p>
+                        </div>
+                    </div>
+                    <button class="upload-btn complete">✓ Uploaded</button>
+                </div>
+
+                <div class="document-item complete">
+                    <div class="document-info">
+                        <div class="document-icon complete">✓</div>
+                        <div class="document-details">
+                            <h3>Recent Pay Stubs (2 months)</h3>
+                            <p>Uploaded 2 days ago</p>
+                        </div>
+                    </div>
+                    <button class="upload-btn complete">✓ Uploaded</button>
+                </div>
+
+                <div class="document-item complete">
+                    <div class="document-info">
+                        <div class="document-icon complete">✓</div>
+                        <div class="document-details">
+                            <h3>W-2 Forms (2 years)</h3>
+                            <p>Uploaded 2 days ago</p>
+                        </div>
+                    </div>
+                    <button class="upload-btn complete">✓ Uploaded</button>
+                </div>
+
+                <div class="document-item complete">
+                    <div class="document-info">
+                        <div class="document-icon complete">✓</div>
+                        <div class="document-details">
+                            <h3>Bank Statements (3 months)</h3>
+                            <p>Uploaded 1 day ago</p>
+                        </div>
+                    </div>
+                    <button class="upload-btn complete">✓ Uploaded</button>
+                </div>
+
+                <div class="document-item">
+                    <div class="document-info">
+                        <div class="document-icon pending">⏳</div>
+                        <div class="document-details">
+                            <h3>Tax Returns (2 years)</h3>
+                            <p>Required for approval</p>
+                        </div>
+                    </div>
+                    <button class="upload-btn" onclick="simulateUpload(this)">Upload</button>
+                </div>
+
+                <div class="document-item">
+                    <div class="document-info">
+                        <div class="document-icon pending">⏳</div>
+                        <div class="document-details">
+                            <h3>Proof of Assets</h3>
+                            <p>Investment accounts, retirement accounts</p>
+                        </div>
+                    </div>
+                    <button class="upload-btn" onclick="simulateUpload(this)">Upload</button>
+                </div>
+
+                <div class="document-item complete">
+                    <div class="document-info">
+                        <div class="document-icon complete">✓</div>
+                        <div class="document-details">
+                            <h3>Credit Report Authorization</h3>
+                            <p>Signed 4 days ago</p>
+                        </div>
+                    </div>
+                    <button class="upload-btn complete">✓ Uploaded</button>
+                </div>
+
+                <div class="document-item complete">
+                    <div class="document-info">
+                        <div class="document-icon complete">✓</div>
+                        <div class="document-details">
+                            <h3>Pre-Approval Application</h3>
+                            <p>Submitted 5 days ago</p>
+                        </div>
+                    </div>
+                    <button class="upload-btn complete">✓ Uploaded</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="message-section">
+            <h2 class="section-title">💬 Message Mat</h2>
+            <div class="message-box">
+                <textarea id="messageText" placeholder="Have a question? Need help with documents? Type your message here and I'll get back to you within 2 hours!"></textarea>
+            </div>
+            <button class="send-btn" onclick="sendMessage()">Send Message</button>
+        </div>
+
+        <div class="contact-info">
+            <h3>Need Immediate Assistance?</h3>
+            <p>📞 Call/Text: <a href="tel:555-0100">(555) 555-0100</a></p>
+            <p>📧 Email: <a href="mailto:mat@lending.com">mat@lending.com</a></p>
+            <p style="margin-top: 12px; font-size: 12px;">Available Mon-Fri 8am-8pm, Sat 9am-5pm</p>
+        </div>
+    </div>
+
+    <script>
+        function simulateUpload(btn) {
+            // In production, this would open a file picker
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.pdf,.jpg,.png,.doc,.docx';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    btn.textContent = 'Uploading...';
+                    btn.disabled = true;
+                    
+                    setTimeout(() => {
+                        btn.textContent = '✓ Uploaded';
+                        btn.classList.add('complete');
+                        const item = btn.closest('.document-item');
+                        item.classList.add('complete');
+                        const icon = item.querySelector('.document-icon');
+                        icon.classList.remove('pending');
+                        icon.classList.add('complete');
+                        icon.textContent = '✓';
+                        item.querySelector('.document-details p').textContent = 'Uploaded just now';
+                        
+                        alert('Document uploaded successfully! Mat will review it shortly.');
+                    }, 2000);
+                }
+            };
+            input.click();
+        }
+
+        function sendMessage() {
+            const messageText = document.getElementById('messageText').value.trim();
+            if (!messageText) {
+                alert('Please type a message first!');
+                return;
+            }
+
+            // In production, this would send via API/email
+            alert('Message sent to Mat! You\'ll receive a response within 2 hours.');
+            document.getElementById('messageText').value = '';
+        }
+    </script>
+</body>
+</html>
